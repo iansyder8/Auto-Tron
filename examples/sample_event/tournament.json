@@ -1,0 +1,16 @@
+{
+  "event": "EVENT26",
+  "day_file_ids": {
+    "1": "<Day 1 appointments sheet id>",
+    "2": "<Day 2 appointments sheet id>",
+    "3": "<Day 3 appointments sheet id>",
+    "4": "",
+    "5": ""
+  },
+  "coaching_file_id": "<Coaching appointments sheet id>",
+  "water_file_id": "<Water Carrier Online sheet id>",
+  "ai_input_file_id": "<AI Input sheet id \u2014 the one you export each build>",
+  "cooper_responses_file_id": "<Cooper Run form Responses sheet id>",
+  "condition_report_file_id": "<Referee Condition Report sheet id>",
+  "tournament_information_file_id": "<Tournament_information sheet id (source of the AI Input imports)>"
+}

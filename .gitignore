@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.DS_Store
+# build outputs
+examples/sample_event/Match_*
+examples/sample_event/Restrictions_*
+examples/sample_event/Ranking_*
+examples/sample_event/Understaffed_*
+examples/sample_event/Water_*
+examples/sample_event/*.pdf
+examples/sample_event/games.json

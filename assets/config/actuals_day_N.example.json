@@ -1,0 +1,11 @@
+{
+  "_comment": "Written by scripts/capture_from_live_xlsx.py (refs) + capture_coaching_actuals.py (coaches). One file per locked day under actuals/ beside the input; manifest.json lists locked_days. Referee names are the live-sheet display strings ('BADGE - SURNAME, First'); a stale badge prefix still binds (name-based fallback).",
+  "day": 1,
+  "captured_at": "2026-08-14 20:20:00",
+  "source": "live-sheet",
+  "games": [
+    {"slot": "08:30", "field": 1, "division": "G18", "game_total": 55,
+     "refs": ["2* - TREVELYAN, Lena", "2S* - PRESTWICK, Hugo", "2S* - WESTCOTT, Nell"],
+     "coaches": [{"coach": "Finley", "purpose": "Coaching", "half": false, "source": "live grid"}]}
+  ]
+}

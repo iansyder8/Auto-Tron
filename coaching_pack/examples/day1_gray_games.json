@@ -1,0 +1,18 @@
+[
+  {"time": "10:00", "pitch": "3", "category": "M30 Pool", "title": "WS Wildcats - NW Touch",
+   "refs": [{"level": "2S*", "name": "HOLLOWAY, Ewan"}, {"level": "5", "name": "LANGDALE, Dev"}, {"level": "3", "name": "VOWLES, Idris"}]},
+  {"time": "10:50", "pitch": "3", "category": "WO Pool", "title": "MD Tigers - France (F)",
+   "refs": [{"level": "3S", "name": "STANWAY, Jory"}, {"level": "2", "name": "CHALLIS, Oren"}, {"level": "2S*", "name": "OVERTON, Eben"}]},
+  {"time": "11:40", "pitch": "4", "category": "XO Pool", "title": "NW Touch - SW Saxons",
+   "refs": [{"level": "5", "name": "ELSWORTH, Sasha"}, {"level": "3", "name": "PICKERING, Farah"}, {"level": "2", "name": "EASTLAKE, Reva"}]},
+  {"time": "12:30", "pitch": "3", "category": "M30 Pool", "title": "Scotland (F) - NW Touch",
+   "refs": [{"level": "5S", "name": "YARDLEY, Orla"}, {"level": "2*", "name": "QUENBY, Ines"}, {"level": "2*", "name": "CARRADINE, Tamsin"}]},
+  {"time": "14:10", "pitch": "2", "category": "XO Pool", "title": "MD Tigers - WS Wildcats",
+   "refs": [{"level": "4S", "name": "VENNING, Nia"}, {"level": "3S", "name": "STANWAY, Jory"}, {"level": "5", "name": "CALDER, Quinn"}]},
+  {"time": "15:00", "pitch": "5", "category": "MO Pool", "title": "Scotland - Wales",
+   "refs": [{"level": "3", "name": "VOWLES, Idris"}, {"level": "2", "name": "KILBRIDE, Willa"}, {"level": "3S", "name": "LINDQVIST, Cleo"}]},
+  {"time": "15:50", "pitch": "2", "category": "WO Pool", "title": "NW Touch - SE Sharks",
+   "refs": [{"level": "2", "name": "CHALLIS, Oren"}, {"level": "5", "name": "KIRKWALL, Cal"}, {"level": "3", "name": "FROBISHER, Stig"}]},
+  {"time": "16:40", "pitch": "7", "category": "XO Pool", "title": "France (F) - SE Sharks",
+   "refs": [{"level": "3", "name": "INGLEBY, Abel"}, {"level": "3", "name": "MERRIDEW, Effie"}, {"level": "2*", "name": "GOSFORTH, Yara"}]}
+]
