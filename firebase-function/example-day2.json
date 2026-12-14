@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "options": {"includeCoaches": true, "includeWaterCarriers": true},
+  "games": [
+    {"id": "m1", "day": 1, "slot": "09:00", "field": 1, "division": "MX",
+     "team1": "FRA", "team2": "ENG", "gameTotal": 60, "pinnedRefereeIds": ["r3"]},
+    {"id": "m2", "day": 2, "slot": "09:00", "field": 1, "division": "MX",
+     "team1": "IRL", "team2": "WAL", "gameTotal": 55}
+  ],
+  "referees": [
+    {"id": "r1", "totalScore": 22, "badgeLevel": 3, "rankDays": [1]},
+    {"id": "r2", "totalScore": 21, "badgeLevel": 3, "unavailableDays": [2]},
+    {"id": "r3", "totalScore": 20, "badgeLevel": 3},
+    {"id": "r4", "totalScore": 18, "badgeLevel": 2},
+    {"id": "r5", "totalScore": 18, "badgeLevel": 2},
+    {"id": "r6", "totalScore": 20, "badgeLevel": 3}
+  ],
+  "coaches": [
+    {"id": "c1", "level": 4, "ranking": true, "focus": ["Ranking"],
+     "unavailableDays": [2], "mustSeeRefereeIds": ["r4"]}
+  ],
+  "completedDays": [{
+    "day": 1,
+    "games": [{
+      "gameId": "m1",
+      "refereeIds": ["r1", "r2", "r4"],
+      "observations": [{"coachId": "c1", "purpose": "Ranking", "partialGame": false}],
+      "waterCarrierIds": ["r3", "r5"]
+    }]
+  }]
+}

@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "options": {"includeCoaches": true, "includeWaterCarriers": true},
+  "games": [
+    {"id": "m1", "day": 1, "slot": "09:00", "field": 1, "division": "MX",
+     "team1": "FRA", "team2": "ENG", "gameTotal": 60}
+  ],
+  "referees": [
+    {"id": "r1", "totalScore": 22, "badgeLevel": 3, "rankDays": [1]},
+    {"id": "r2", "totalScore": 21, "badgeLevel": 3},
+    {"id": "r3", "totalScore": 20, "badgeLevel": 3},
+    {"id": "r4", "totalScore": 18, "badgeLevel": 2},
+    {"id": "r5", "totalScore": 18, "badgeLevel": 2}
+  ],
+  "coaches": [{"id": "c1", "level": 4, "ranking": true, "focus": ["Ranking"]}]
+}
