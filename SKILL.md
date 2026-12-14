@@ -62,8 +62,20 @@ fix/verify `.gs`, coaching PDF.
 ```
 cd <skill>/scripts
 PYTHONHASHSEED=0 python3 build_all.py --input <dir>/input_<EVENT>.xlsx \
-    --coaching-layout <dir>/coaching_layout.xlsx [--finals auto|on|off] [--lock-days 1,2]
+    --coaching-layout <dir>/coaching_layout.xlsx [--finals auto|on|off] [--lock-days 1,2] \
+    [--half-games on|off]
 ```
+
+**Coaches get full games by default.** Each coach observation is one whole
+game, one game per coach per slot. Half-game allocation (a coach splitting a
+slot into two half-game observations on two pitches, "3/7" on the live grid)
+is a secondary option, off unless the director opts in: set **Scheduler
+Settings → Coach half games = Yes**, or pass `--half-games on` for one run
+(`--half-games off` forces full games). The build prints which mode it used
+("Coach allocation: FULL games …"). With full games, the planner leans on
+free slots and retargets instead of splits, so a ranking coach can miss a
+ref the split model would have reached: check the ranking coverage lines and
+use `coach_must_see.json` or switch half games on if the director prefers.
 
 `PYTHONHASHSEED=0` matters: the build is deterministic only with it, and a
 "no changes" rerun should be byte-identical to the previous one — that is how
@@ -110,7 +122,10 @@ beside the input automatically. Python needs `openpyxl`, `numpy`, `reportlab`.
   available refs within **1 game** (tournament-wide spread of 1 is impossible
   with part-day refs — say so if asked).
 - Every L2 upgrade candidate (2\*/2S\*/SA2\*) seen by **every voting coach**
-  before the panel deadline (Day 3 13:00 at EYTC26) — pass 3g2, half-splits.
+  before the panel deadline (Day 3 13:00 at EYTC26) — pass 3g2 (free slots and
+  retargets; half-splits only when half games are on).
+- Coaches are allocated to **full games** (one per slot) unless "Coach half
+  games" = Yes (director's request, Dec 2026).
 - Ranking coach sees every rankable ref (`coach_must_see.json` for the ones
   the planner can't reach; Day-2 quirk: not a formal rank day).
 - Water carriers: **2 per game**, never carrying the slot before they ref,
@@ -140,7 +155,7 @@ beside the input automatically. Python needs `openpyxl`, `numpy`, `reportlab`.
   then `coaching_pack/scripts/build_pack.py --data games.json --tournament "<EVENT>" --day "Day 2" --coach Avery --device ipad-pro-11-m4 --assets-dir coaching_pack/assets --out Avery_Day2_pack.pdf`
   (needs `pymupdf`). Read `coaching_pack/COACHING_PACK.md` for devices, the
   fixed layout decisions and the mandatory verify step (links resolve, every
-  ref name present, render a page). Half-splits become "HH:MM H1/H2" entries.
+  ref name present, render a page). Half-splits (only when half games are on) become "HH:MM H1/H2" entries.
 - **Diff inputs** (what changed, before building): `scripts/diff_inputs.py OLD.xlsx NEW.xlsx [--condition OLD NEW] [--cooper OLD NEW]`.
 - **Rankings schedule / compact grid PDFs**: same data (`_coaching_plan.json`,
   workbook); adapt `make_coaching_pdf.py`.

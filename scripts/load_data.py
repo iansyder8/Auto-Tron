@@ -1078,6 +1078,11 @@ def parse_settings_tab(ws):
         "lock_days": [],
         "experience_spread": True,
         "spread_protect_observed": False,
+        # Coach half-game allocation (two half-game observations on two pitches
+        # in one slot). OFF by default since 2026-12-14: a coach is allocated to
+        # a FULL game. Set "Coach half games" = Yes in Scheduler Settings (or
+        # pass --half-games on to build_all.py) to opt in.
+        "half_games": False,
     }
     settings = dict(defaults)
 
@@ -1110,6 +1115,10 @@ def parse_settings_tab(ws):
                 "no", "n", "false", "0", "off")
         elif "protect_observed" in key or ("protect" in key and "observ" in key):
             settings["spread_protect_observed"] = str(val).strip().lower() in (
+                "yes", "y", "true", "1", "on")
+        elif "half" in key and "game" in key:
+            # "Coach half games" — Yes opts in to half-game coach allocation.
+            settings["half_games"] = str(val).strip().lower() in (
                 "yes", "y", "true", "1", "on")
         elif "lock" in key and "day" in key:
             # "Lock completed days" — a comma list of day numbers the director marks as

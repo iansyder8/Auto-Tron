@@ -124,6 +124,8 @@ def ensure_coach_sees(data, plan, ref_assignments, *, required):
             # model's sanctioned way to watch two games in one slot. Never
             # splits a mentoring slot (mentoring needs full presence).
             for (d, slot, field) in cg:
+                if not data["settings"].get("half_games"):
+                    break                    # full games only: no half-splits
                 here = _my_at(d, slot)
                 if len(here) != 1 or here[0].get("half"):
                     continue

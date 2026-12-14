@@ -32,7 +32,8 @@ writing by re-exporting the sheet.
 Duplicate `var`/function names; the project silently executed stale data. Keep
 one Appts file, replace it wholesale each build; water goes in its own file.
 
-**Live coaching grid can't show splits.** Cells must stay numeric (the sheet's
+**Live coaching grid can't show splits** (only matters when half games are
+switched on; the default is full games). Cells must stay numeric (the sheet's
 countunique/sumproduct formulas break on "3/7"), so only the FIRST pitch of a
 half-split is written; the second half lives in the workbook + PDF. Tell the
 coaches; the PDF's "(½)" and "Also on pitch" lines are the answer.

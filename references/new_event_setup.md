@@ -38,7 +38,8 @@ Run the build once and read the load log:
   "Coach Coaches"), Upgrade Voting = Yes for voters, Day N Availability = "Out
   until 14:00"/"Out" where relevant
 - Scheduler Settings: max variation, low-game badge groups (match the panel's
-  actual upgrade grades!), Lock completed days empty
+  actual upgrade grades!), Lock completed days empty, Coach half games = No
+  (full games; set Yes only if the director wants split slots)
 
 ## 4. Things the sheets say in free text that the solver can't read
 
