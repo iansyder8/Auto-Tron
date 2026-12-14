@@ -25,7 +25,9 @@ Day N - Focus 1/2 ("Ranking", "L2 Upgrades", "L1 Upgrades", "Coach Coaches") |
 Upgrade Voting (Yes/All/levels) | Day N Availability ("Out", "Out until 14:00").
 
 **Scheduler Settings**: Max tournament game-count variation; daily low-game
-threshold + badge groups; **Lock completed days** ("1,2"); experience spread.
+threshold + badge groups; **Lock completed days** ("1,2"); experience spread;
+**Coach half games** (Yes/No, default No = every coach observation is a full
+game; Yes allows two half-game observations per coach per slot).
 
 **Game Logic**: division bases (M20 80, W20 70, X20 65 …), RR bonus, finals
 scoring. **Games Day N** (header row 4): Game Total | Slot | Field | Division |

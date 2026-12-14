@@ -484,6 +484,10 @@ def main():
                     help="Comma list of days to lock, e.g. '1,2,3,4,5'. Overrides "
                          "the sheet's 'Lock completed days' for this run (only days "
                          "with captured actuals are actually frozen).")
+    ap.add_argument("--half-games", choices=["on", "off"], default=None,
+                    help="Coach half-game allocation. Default comes from the "
+                         "'Coach half games' Scheduler Setting, which defaults to "
+                         "off (every coach observation is a full game).")
     args = ap.parse_args()
     from live_write import load_tournament_config
     load_tournament_config(args.input)
@@ -503,6 +507,13 @@ def main():
     print("=" * 60)
     check_input_changed(args.input)
     data = load_all(args.input, condition_source=args.condition)
+    data.setdefault("settings", {})
+    if args.half_games is not None:
+        data["settings"]["half_games"] = (args.half_games == "on")
+    print("Coach allocation: "
+          + ("HALF games allowed (opt-in: up to two half-game observations per slot)"
+             if data["settings"].get("half_games") else
+             "FULL games (default; half games off)"))
 
     # Interim: derive the shrinking ranking pool (Day 3 -> top 30, Day 4 -> top 25
     # by Total Score) because the sheet's Rank Day 3/4 columns are still blank.
@@ -911,6 +922,9 @@ def main():
                             if _seen_count(d, exclude_pos=p) == 0:
                                 protected.add(d)
                 # plan half-split recoveries for every protected ref
+                # (half games off => a slot with unique coverage can't be freed)
+                if protected and not data["settings"].get("half_games"):
+                    continue
                 splits = []
                 ok = True
                 for d in sorted(protected):

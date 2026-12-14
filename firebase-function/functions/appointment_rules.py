@@ -304,6 +304,9 @@ def repair_coach_runs(data, ref_assignments, plan):
                         if _seen_count(d, exclude_pos=p) == 0:
                             protected.add(d)
             # plan half-split recoveries for every protected ref
+            # (half games off => a slot with unique coverage can't be freed)
+            if protected and not data["settings"].get("half_games"):
+                continue
             splits = []
             ok = True
             for d in sorted(protected):

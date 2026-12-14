@@ -43,6 +43,10 @@ MENTORING = "Working with other coaches"   # senior alongside a developing coach
 # Activities possible on video (remote). Coaching and mentoring need presence.
 REMOTE_OK = {ASSESSING, RANKING}
 
+# Half-game allocation is OPT-IN (director, 2026-12-14). By default every coach
+# observation is a FULL game: one game per coach per slot. The two caps below only
+# apply when half games are switched on ("Coach half games" = Yes in Scheduler
+# Settings, or build_all.py --half-games on); otherwise both are 1.
 MAX_RANK_PER_SLOT = 2   # half-games ENABLED (new model, 2026-07-10): up to TWO
                         # ranking-only half-games per slot, for the reach needed to
                         # meet the HARD ranking-coverage guarantee.
@@ -56,6 +60,12 @@ BALANCE_K = 2           # target ranking inputs per ref per day on Days 3+ (dire
                         # ranking inputs per day per referee" from Avery/Casey/Blake).
 COACH_PER_GAME_CEILING = 4  # soft-model safety ceiling on on-site coaches per game
                         # (coaches-per-game is otherwise a soft preference now).
+
+
+def half_games_enabled(data):
+    """True only when the director has opted in to half-game coach allocation.
+    Default (no setting) is False: coaches are allocated to full games."""
+    return bool(((data or {}).get("settings") or {}).get("half_games", False))
 
 
 def _is_ranking_coach(c):
@@ -116,6 +126,10 @@ def plan_halfgame(data, ref_assignments):
     ref_assignments = sorted(ref_assignments, key=_canon_asgn_key)
 
     coaches = data["coaches"]
+    # Full games by default; half-game splits only when opted in.
+    _HALF = half_games_enabled(data)
+    _max_rank = MAX_RANK_PER_SLOT if _HALF else 1
+    _lead_rank = RANK_LEAD_PER_SLOT if _HALF else 1
     _held = set(data.get("held_days", []))
     _locked = set(data.get("locked_days", []))
     _finals = set(data.get("finals_days", []))
@@ -193,7 +207,8 @@ def plan_halfgame(data, ref_assignments):
     coach_rank_days = {c["name"]: _rank_days_for(c) for c in ranking_coaches}
 
     def _half_day(c, d):
-        """A Ranking Lead uses half-games only on their lead days; else full games."""
+        """A Ranking Lead's lead days: flexible break timing, and (only when half
+        games are switched on) two half-game rankings per slot. Else full games."""
         return bool(c.get("ranking_lead")) and d in set(c.get("lead_days", set()))
 
     # A ref can only be seen on a day they actually play, so the target intersects
@@ -378,7 +393,7 @@ def plan_halfgame(data, ref_assignments):
                 # rankable that day (per-day decreasing list)
                 if d not in coach_rank_days.get(cname, set()):
                     continue
-                _cap = RANK_LEAD_PER_SLOT if _half_day(c, d) else MAX_RANK_PER_SLOT
+                _cap = _lead_rank if _half_day(c, d) else _max_rank
                 assigns = ref_by_day[d]
                 slots = sorted(set(a["game"]["slot"] for a in assigns))
                 for si, slot in enumerate(slots):
@@ -431,7 +446,8 @@ def plan_halfgame(data, ref_assignments):
         cname = c["name"]
         phase = idx[cname] % CYCLE
         _place_topups(c, cname, phase, allow_split=False)   # full games first
-        _place_topups(c, cname, phase, allow_split=True)    # split only if needed
+        if _HALF:                                           # opt-in only
+            _place_topups(c, cname, phase, allow_split=True)  # split only if needed
 
     # ── 3a2. Ranking-Lead mop-up (set-cover) ─────────────────────────────────
     # A Ranking Lead sees only 2 games per slot, so the greedy can leave a few
@@ -446,7 +462,7 @@ def plan_halfgame(data, ref_assignments):
         tgt = {r["display"] for r in all_rankable
                if (r.get("rank_days", set()) & _lead)
                and any(r["display"] in refs_playing_on.get(dd, set()) for dd in _lead)}
-        cap = RANK_LEAD_PER_SLOT
+        cap = _lead_rank
         # (day, slot, field) -> gid, to manage slot_games precisely on swaps.
         g_by_dsf = {}
         for d in _lead:
@@ -658,7 +674,7 @@ def plan_halfgame(data, ref_assignments):
                 break
             placed = False
             for c in sorted(active, key=lambda cc: len(_obs(cc["name"]))):
-                cname = c["name"]; cap = MAX_RANK_PER_SLOT
+                cname = c["name"]; cap = _max_rank
                 best, best_gain = None, 0
                 for a2 in ref_by_day.get(d, []):
                     g = a2["game"]; gid = id(g); key = (d, g["slot"])
@@ -907,6 +923,11 @@ def plan_halfgame(data, ref_assignments):
         is_split = len(group) >= 2
         for a in group:
             a["half"] = is_split
+    if not _HALF:
+        _dbl = [k for k, g in by_coach_slot.items() if len(g) >= 2]
+        if _dbl:
+            print(f"  !! Half games are OFF but {len(_dbl)} coach slot(s) hold two "
+                  f"ranking observations: {_dbl[:5]} — FLAG")
 
     # ── 3d. Include the OTHER coaches' production appointments ─────────────────
     # The developing / non-ranking coaches are scheduled by the production
@@ -1334,7 +1355,8 @@ def plan_halfgame(data, ref_assignments):
             # observations on distinct pitches (the model's sanctioned way to
             # watch two games in one slot; renders as "3/7" on the live grid).
             # Never split a mentoring slot — mentoring needs full presence.
-            if not placed:
+            # Only when half games are switched on (opt-in).
+            if not placed and _HALF:
                 for d, slot, fld, g in cands:
                     here = [a for a in appts if a["coach_name"] == cname
                             and a["day"] == d and a["slot"] == slot]
@@ -1895,6 +1917,7 @@ def ensure_coach_sees(data, plan, ref_assignments):
         return 0
 
     appts = plan.get("appointments", [])
+    _half_ok = half_games_enabled(data)   # Priority 2 (half-split) is opt-in
     coach_by_name = {c["name"]: c for c in data["coaches"]}
     _held = set(data.get("held_days", []))
     _locked = set(data.get("locked_days", []))
@@ -2014,6 +2037,8 @@ def ensure_coach_sees(data, plan, ref_assignments):
             # model's sanctioned way to watch two games in one slot. Never
             # splits a mentoring slot (mentoring needs full presence).
             for (d, slot, field) in cg:
+                if not _half_ok:
+                    break                    # full games only: no half-splits
                 here = _my_at(d, slot)
                 if len(here) != 1 or here[0].get("half"):
                     continue

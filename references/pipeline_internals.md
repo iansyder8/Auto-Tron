@@ -19,7 +19,9 @@
    (increment-aware), daily caps incl. condition overrides. Finals day: `finals.py`
    allocates teams then the leftover games are solved for non-finals refs.
 4. Coaching: `coaching_solver` (production/developing coaches) +
-   `halfgame_planner.plan_halfgame` (ranking coverage with half-game splits,
+   `halfgame_planner.plan_halfgame` (ranking coverage — full games by default;
+   half-game splits only when `settings["half_games"]` is on, via Scheduler
+   Settings "Coach half games" = Yes or `build_all.py --half-games on`;
    assess/coach purposes, mentoring, run trims ≤5 on-site, upgrade daily
    observer, **pass 3g2 panel full coverage** before the deadline, availability
    filter). Locked coaching actuals injected first as frozen appointments.
@@ -28,7 +30,8 @@
 6. **FORCED APPOINTMENTS** (`forced_appointments.json`) → **DAILY BALANCE**
    (≤3/day, spread ≤1, never moves pins, skips locked) → mentor-first shift →
    **COACH RUN REPAIR** (frees a middle slot of >5 runs when unique coverage
-   is recoverable via half-splits) → **MUST-SEE** (`coach_must_see.json`).
+   is recoverable via half-splits; with half games off only slots with no
+   unique coverage are freed) → **MUST-SEE** (`coach_must_see.json`).
 7. `validation.validate` + hard ranking-coverage guarantee → workbook export
    (`export.py`), coaching-plan JSON, `live_write.generate_live_write` (map +
    .gs; `HELD_DAYS` = held ∪ locked ∪ future), water carriers

@@ -18,6 +18,9 @@ repo identifies a real person.
 - **Coaching plan.** It allocates coaches to games so every upgrade candidate is
   seen by every voting coach before the panel deadline, ranking coaches see
   every rankable referee, and developing coaches get mentored.
+  Coaches are allocated to full games by default; half-game allocation (two
+  half games on two pitches in one slot) is opt-in via the "Coach half games"
+  Scheduler Setting or `build_all.py --half-games on`.
 - **Water carriers.** Two per game, never in the slot before they referee.
 - **Day locking.** At the end of each day it captures what actually happened
   from the live sheets, freezes that day and re-plans the rest around it.

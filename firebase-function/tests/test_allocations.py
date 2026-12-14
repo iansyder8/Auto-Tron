@@ -116,6 +116,16 @@ class AllocationTests(unittest.TestCase):
                     if water:
                         self.assertEqual(len(set(game["waterCarrierIds"]) - set(game["refereeIds"])), 2)
 
+    def test_full_games_by_default_half_games_opt_in(self):
+        payload = example()
+        payload["options"] = {"includeCoaches": True}
+        result = compute(payload)
+        observations = [o for g in result["games"] for o in g.get("observations", [])]
+        self.assertTrue(observations)
+        self.assertFalse(any(o["partialGame"] for o in observations))
+        payload["settings"] = dict(payload.get("settings") or {}, halfGames=True)
+        self.assertTrue(compute(payload)["validation"]["valid"])
+
     def test_default_and_pins_with_overlapping_ids(self):
         payload = example()
         del payload["options"], payload["coaches"]

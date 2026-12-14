@@ -171,6 +171,9 @@ class Settings(Model):
     day_focus: dict[DayKey, list[Purpose]] = {}
     rank_pool_by_day: dict[DayKey, Count] | None = None
     lock_days: list[Day] | None = None
+    # Coach half-game allocation is opt-in: by default every observation is a
+    # full game (one game per coach per slot).
+    half_games: bool = False
 
 
 class Zones(Model):
